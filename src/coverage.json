@@ -1,0 +1,62 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T11:15:18.391Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Remove the Keshav-only (admin) access restriction for viewing submitted responses so that anyone can open /admin/responses and see the responses list and count without needing to log in.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ResponsesViewerPage.tsx",
+          "frontend/src/hooks/useResponses.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ResponsesViewerPage.tsx",
+          "frontend/src/hooks/useResponses.ts"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Update the backend response-reading APIs to be public: listResponses() and countResponses() must no longer trap with an Unauthorized error for non-admin callers (and getResponse() must also be made consistent by removing the admin-only restriction or otherwise ensuring it cannot cause Unauthorized errors for public readers).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Update the /admin/responses page UI so it is no longer wrapped by an authentication gate and no longer shows the \"Access Denied\" / \"This area is private and only accessible to Keshav.\" messaging; instead show normal loading/error states appropriate for a public page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ResponsesViewerPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ResponsesViewerPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/hooks/useResponses.ts",
+    "frontend/src/pages/ResponsesViewerPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

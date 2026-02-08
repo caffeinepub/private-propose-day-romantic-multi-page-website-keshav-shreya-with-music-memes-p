@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Private, non-commercial romantic Propose Day website (Keshav → Shreya) with 5+ creative pages, themed storytelling, images, background music, and a response submission stored in-app; user now requests making the responses page publicly viewable (removing Keshav-only access).",
+  "architectural_notes": [
+    "External notifications (e.g., email) are not available; store Shreya’s response privately in the app/backend for later viewing.",
+    "User requested making the responses viewing page public (remove Internet Identity allowlist restriction for reading responses)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-private-non-commercial-respectful-and-emotional-propose-day-multi-page-website-experience-from-keshav-to-shreya-with-more-than-four-creative-pages-and-coherent-navigation-between-pages",
+      "title": "Create a private, non-commercial, respectful and emotional Propose Day multi-page website experience from Keshav to Shreya with more than four creative pages and coherent navigation between pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-themed-storytelling-and-thoughtful-proposal-messaging-across-the-pages-explicitly-framing-the-proposal-as-from-keshav-to-shreya",
+      "title": "Implement themed storytelling and thoughtful proposal messaging across the pages, explicitly framing the proposal as from Keshav to Shreya.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-previously-planned-memories-gallery-with-a-memes-page-and-set-the-exact-main-message-text-on-that-page-to-i-love-you-and-your-tummy-and-youuuuu-styled-in-a-cute-playful-way",
+      "title": "Replace the previously planned “Memories Gallery” with a “Memes” page and set the exact main message text on that page to: \"I love you and your tummy and youuuuu👉🏻👈🏻😝\" styled in a cute/playful way.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-beautiful-romantic-background-music-with-user-controls-play-pause-volume-and-mute-and-ensure-the-user-s-playback-preference-persists-as-they-navigate-between-pages",
+      "title": "Add beautiful romantic background music with user controls (play/pause, volume, and mute) and ensure the user’s playback preference persists as they navigate between pages.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-image-sections-across-the-site-hero-backgrounds-illustrations-and-meme-images-using-local-static-assets-with-clear-placeholders-that-can-be-replaced-later-without-code-changes-beyond-swapping-files",
+      "title": "Include image sections across the site (hero/backgrounds/illustrations and meme images) using local static assets with clear placeholders that can be replaced later without code changes beyond swapping files.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-final-response-page-where-shreya-can-respond-either-by-clicking-a-button-or-submitting-a-simple-message-and-store-that-response-privately-in-the-backend-so-keshav-can-view-it-within-the-app-no-external-notifications",
+      "title": "Add a final response page where Shreya can respond either by clicking a button or submitting a simple message, and store that response privately in the backend so Keshav can view it within the app (no external notifications).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-romantic-visual-theme-colors-typography-layout-and-components-consistently-across-all-pages-avoiding-blue-purple-as-primary-colors",
+      "title": "Define and apply a coherent, romantic visual theme (colors, typography, layout, and components) consistently across all pages, avoiding blue/purple as primary colors.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-generated-images-rendering-pipeline-place-generated-images-in-frontend-public-assets-generated-and-reference-them-from-the-ui-where-appropriate-hero-story-memes-placeholders",
+      "title": "Add a generated-images rendering pipeline: place generated images in frontend/public/assets/generated and reference them from the UI where appropriate (hero/story/memes placeholders).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-keshav-only-admin-access-restriction-for-viewing-submitted-responses-so-that-anyone-can-open-admin-responses-and-see-the-responses-list-and-count-without-needing-to-log-in",
+      "title": "Remove the Keshav-only (admin) access restriction for viewing submitted responses so that anyone can open /admin/responses and see the responses list and count without needing to log in.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-admin-responses-page-ui-so-it-is-no-longer-wrapped-by-an-authentication-gate-and-no-longer-shows-the-access-denied-this-area-is-private-and-only-accessible-to-keshav-messaging-instead-show-normal-loading-error-states-appropriate-for-a-public-page",
+      "title": "Update the /admin/responses page UI so it is no longer wrapped by an authentication gate and no longer shows the \"Access Denied\" / \"This area is private and only accessible to Keshav.\" messaging; instead show normal loading/error states appropriate for a public page.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create private, non-commercial Propose Day romantic multi-page website for Keshav → Shreya (respectful, emotional, memorable; no misleading interactions).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Include more than four creative pages with themed storytelling sections and thoughtful proposal messages.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add user-controlled background music across pages (beautiful romantic soundtrack).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Include images with placeholders (user can upload/replace later).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Replace the Memories Gallery page with a Memes page.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "On the Memes page, set the exact main message text: \"I love you and your tummy and youuuuu👉🏻👈🏻😝\" (styled cute/playful).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add final response page where Shreya can respond via button or simple message submission; store response privately in backend for Keshav to view inside the app (no external notifications).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Enforce privacy on reading responses by restricting the backend ‘list/get responses’ methods to an allowlisted Keshav principal (Internet Identity), while allowing response submission without requiring Shreya to authenticate.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Remove Keshav-only permission for viewing responses (/admin/responses) and allow anyone to access/view submitted responses (make responses page public).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Update the backend response-reading APIs to be public: listResponses() and countResponses() must no longer trap with an Unauthorized error for non-admin callers (and getResponse() must also be made consistent by removing the admin-only restriction or otherwise ensuring it cannot cause Unauthorized errors for public readers).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Private Propose Day romantic multi-page website (Keshav → Shreya) with music, memes page, and private response storage",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

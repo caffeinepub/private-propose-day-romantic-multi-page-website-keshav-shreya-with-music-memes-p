@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes (intro, story, letter, memes, proposal, response, admin viewer) wrapped in MusicProvider for persistent audio playback.",
+  "frontend/src/components/music/MusicProvider.tsx": "React context provider managing global music state (play/pause, volume, mute) with localStorage persistence and a single Audio element that survives route changes.",
+  "frontend/src/components/music/MusicPlayer.tsx": "Fixed-position music player UI with play/pause button, mute toggle, and volume slider, consuming the MusicProvider context.",
+  "frontend/src/components/site/SiteLayout.tsx": "Root layout component providing consistent structure with navigation header, main content outlet, footer with caffeine.ai attribution, and the floating music player.",
+  "frontend/src/components/site/SiteNav.tsx": "Sticky navigation bar with logo and links to all six main pages, highlighting the current active route.",
+  "frontend/src/components/media/StaticImage.tsx": "Reusable component for rendering static images with optional captions, designed for easy asset swapping.",
+  "frontend/src/components/auth/LoginButton.tsx": "Internet Identity login/logout button with loading states and query cache clearing on logout.",
+  "frontend/src/components/auth/RequireAuth.tsx": "Authentication wrapper component that shows a login prompt for unauthenticated users and renders children only when authenticated.",
+  "frontend/src/hooks/useResponses.ts": "React Query hooks for submitting responses and fetching response lists/counts with standard error handling, no longer treating authorization errors specially.",
+  "frontend/src/pages/IntroPage.tsx": "Hero landing page with romantic background image, welcome message from Keshav to Shreya, and call-to-action to begin the journey.",
+  "frontend/src/pages/StoryPage.tsx": "Story page with three structured chapters telling the narrative of Keshav and Shreya's relationship, featuring illustrations and cute stickers.",
+  "frontend/src/pages/LetterPage.tsx": "Letter-style page with a heartfelt message from Keshav to Shreya, highlighting her qualities and making promises, displayed on a paper-texture background.",
+  "frontend/src/pages/MemesPage.tsx": "Memes page displaying the exact required main message \"I love you and your tummy and youuuuu👉🏻👈🏻😝\" in large, playful styling with decorative elements and fun cards.",
+  "frontend/src/pages/ProposalPage.tsx": "The proposal page where Keshav asks Shreya to be his girlfriend with a heartfelt message and prominent call-to-action to the response page.",
+  "frontend/src/pages/ResponsePage.tsx": "Response submission page offering quick-response buttons and a custom message textarea, with success confirmation after submission.",
+  "frontend/src/pages/ResponsesViewerPage.tsx": "Public responses viewer page displaying all submitted responses with count, loading states, and generic error handling without authentication requirements.",
+  "frontend/src/index.css": "Global styles with romantic warm color palette (rose/pink/amber tones) in OKLCH format for both light and dark modes, avoiding blue/purple as primary colors.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with romantic color tokens, Inter font family, custom shadows, and animation utilities.",
+  "frontend/public/assets/audio/romantic-theme.mp3": "Placeholder text file documenting where to place the romantic background music MP3 file.",
+  "frontend/public/assets/memes/README.md": "Documentation explaining how to add custom meme images to the memes folder for future customization."
+}

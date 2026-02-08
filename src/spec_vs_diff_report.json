@@ -1,0 +1,51 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T11:15:18.389Z",
+  "summary": "Backend response-reading methods (listResponses, countResponses, getResponse) appear to have had authorization checks removed and are now public query methods. The /admin/responses UI page content was updated to show public loading/error states and no longer includes the prior private-area messaging. However, the diff summary does not provide evidence that the /admin/responses route is no longer wrapped by an authentication gate (e.g., RequireAuth) or that logged-out users can successfully instantiate an actor to call these APIs.",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Remove the Keshav-only (admin) access restriction for viewing submitted responses so that anyone can open /admin/responses and see the responses list and count without needing to log in.",
+      "reason": "While the viewer page component and backend APIs were updated, there is no diff evidence showing the /admin/responses route is no longer gated by authentication (route-level RequireAuth removal) or that a logged-out user will have an actor available to call list/count.",
+      "evidence": [
+        "frontend/src/pages/ResponsesViewerPage.tsx",
+        "frontend/src/hooks/useResponses.ts",
+        "frontend-file-summaries.txt (mentions RequireAuth component exists; no shown changes to routing/App.tsx)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Update the /admin/responses page UI so it is no longer wrapped by an authentication gate and no longer shows the private-area messaging; show normal loading/error states for a public page.",
+      "reason": "The page component now has public loading/error UI and does not include the forbidden 'Access Denied' text, but the diff summary does not show removal of any authentication wrapper (e.g., RequireAuth) at the route level.",
+      "evidence": [
+        "frontend/src/pages/ResponsesViewerPage.tsx",
+        "frontend-file-summaries.txt (frontend/src/components/auth/RequireAuth.tsx exists; no routing/App.tsx diff shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a user profile system (UserProfile type, userProfiles map, get/save profile methods) unrelated to making /admin/responses public.",
+      "reason": "The BuildRequest only asked to remove admin-only restriction for viewing responses; it did not request any user profile functionality.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Introduced/retained authorization mixin initialization (AccessControl.initState and include MixinAuthorization) despite making response viewing endpoints public.",
+      "reason": "The BuildRequest did not request changes/additions to authorization infrastructure beyond removing Unauthorized behavior for response reading; these elements are not shown as necessary to satisfy the new public access requirement.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useResponses.ts",
+    "frontend/src/pages/ResponsesViewerPage.tsx",
+    "project_state.json"
+  ]
+}

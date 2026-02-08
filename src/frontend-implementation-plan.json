@@ -1,0 +1,44 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Make /admin/responses public by removing auth gating and private-only messaging",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Allow anyone (including logged-out users) to open /admin/responses and load the responses list and count without a login wall.",
+      "acceptanceCriteria": [
+        "Visiting https://23shreya-keshav-tuh.caffeine.xyz/admin/responses works for a logged-out user and does not show a login prompt.",
+        "The responses list loads successfully for a logged-out user (no Unauthorized trap from the backend).",
+        "The responses count loads successfully for a logged-out user (no Unauthorized trap from the backend)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ResponsesViewerPage.tsx",
+          "operation": "modify",
+          "description": "Remove the RequireAuth wrapper so the /admin/responses route renders for logged-out users; ensure the page renders its content directly without triggering any login prompt."
+        },
+        {
+          "path": "frontend/src/hooks/useResponses.ts",
+          "operation": "modify",
+          "description": "Adjust response-reading hooks error handling so they do not convert authorization-related backend errors into a special UNAUTHORIZED state meant for private pages; keep errors generic so the UI can remain public-friendly."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Update /admin/responses UI to be public: remove Access Denied/private messaging and show generic loading/error states in English.",
+      "acceptanceCriteria": [
+        "/admin/responses renders without the RequireAuth login wall.",
+        "The page never displays the text \"Access Denied\" or \"This area is private and only accessible to Keshav.\".",
+        "If the backend is unreachable or errors occur, the page shows a generic error message (in English) without implying the page is private."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ResponsesViewerPage.tsx",
+          "operation": "modify",
+          "description": "Remove the unauthorized/private copy and any logic that switches to an Access Denied state; replace with a generic public-page error message (English) for all failures while retaining the existing loading state."
+        }
+      ]
+    }
+  ]
+}

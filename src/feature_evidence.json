@@ -1,0 +1,44 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-keshav-only-admin-access-restriction-for-viewing-submitted-responses-so-that-anyone-can-open-admin-responses-and-see-the-responses-list-and-count-without-needing-to-log-in",
+      "featureTitle": "Remove the Keshav-only (admin) access restriction for viewing submitted responses so that anyone can open /admin/responses and see the responses list and count without needing to log in.",
+      "files": [
+        "frontend/src/hooks/useResponses.ts",
+        "frontend/src/pages/ResponsesViewerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-admin-responses-page-ui-so-it-is-no-longer-wrapped-by-an-authentication-gate-and-no-longer-shows-the-access-denied-this-area-is-private-and-only-accessible-to-keshav-messaging-instead-show-normal-loading-error-states-appropriate-for-a-public-page",
+      "featureTitle": "Update the /admin/responses page UI so it is no longer wrapped by an authentication gate and no longer shows the \"Access Denied\" / \"This area is private and only accessible to Keshav.\" messaging; instead show normal loading/error states appropriate for a public page.",
+      "files": [
+        "frontend/src/pages/ResponsesViewerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

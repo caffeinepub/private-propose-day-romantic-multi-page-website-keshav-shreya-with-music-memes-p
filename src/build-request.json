@@ -1,0 +1,85 @@
+{
+  "kind": "build_request",
+  "title": "Make /admin/responses publicly accessible (remove Keshav-only restriction)",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Remove the Keshav-only (admin) access restriction for viewing submitted responses so that anyone can open /admin/responses and see the responses list and count without needing to log in.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Could you remove that permission anyone and made it like anyone can see it?as I will that that site next dau"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting https://23shreya-keshav-tuh.caffeine.xyz/admin/responses works for a logged-out user and does not show a login prompt.",
+        "The responses list loads successfully for a logged-out user (no Unauthorized trap from the backend).",
+        "The responses count loads successfully for a logged-out user (no Unauthorized trap from the backend)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Update the backend response-reading APIs to be public: listResponses() and countResponses() must no longer trap with an Unauthorized error for non-admin callers (and getResponse() must also be made consistent by removing the admin-only restriction or otherwise ensuring it cannot cause Unauthorized errors for public readers).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "remove that permission ... anyone can see it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling listResponses() as a non-admin caller returns an array (possibly empty) and does not trap.",
+        "Calling countResponses() as a non-admin caller returns a Nat and does not trap.",
+        "Calling getResponse(...) as a non-admin caller does not trap with Unauthorized (either by making it public or by adjusting behavior so it cannot block public viewing)."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Update the /admin/responses page UI so it is no longer wrapped by an authentication gate and no longer shows the \"Access Denied\" / \"This area is private and only accessible to Keshav.\" messaging; instead show normal loading/error states appropriate for a public page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "made it like anyone can see it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "/admin/responses renders without the RequireAuth login wall.",
+        "The page never displays the text \"Access Denied\" or \"This area is private and only accessible to Keshav.\".",
+        "If the backend is unreachable or errors occur, the page shows a generic error message (in English) without implying the page is private."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo.",
+    "Do not edit files under frontend immutablePaths (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Do not add third-party authentication or external notification systems.",
+    "Do not change the response submission flow on /response (Shreya can continue submitting without being forced to authenticate).",
+    "Do not rename the route (/admin/responses) unless explicitly requested by the user."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
